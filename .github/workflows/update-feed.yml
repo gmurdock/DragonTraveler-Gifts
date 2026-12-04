@@ -3,8 +3,8 @@ name: Update Dragon Traveler RSS Feed
 
 on:
   schedule:
-    - cron: '15 0 * * *'   # Refresh check
-    - cron: '15 2 * * *'   # Publication check
+    - cron: '15 0 * * *'    # Refresh check
+    - cron: '15 2 * * *'    # Publication check
     - cron: '15 12 * * *'   # Daily catch-up
   workflow_dispatch:
 
@@ -20,6 +20,10 @@ permissions:
 jobs:
   update-feed:
     runs-on: ubuntu-latest
+
+    environment:
+        name: github-pages
+        url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Check out repository
