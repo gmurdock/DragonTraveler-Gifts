@@ -1,4 +1,4 @@
-name: Update Facebook FetchRSS Feed
+name: Update Facebook Feed
 
 on:
   schedule:
@@ -51,7 +51,7 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Update Facebook FetchRSS feed"
+          git commit -m "Update Facebook Feed"
 
           # Rebase and retry if another workflow updates the repository
           # between our checkout and push.

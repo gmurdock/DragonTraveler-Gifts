@@ -1,10 +1,10 @@
-name: Publish Dragon Traveler RSS Feeds
+name: Publish RSS Feeds
 
 on:
   workflow_run:
     workflows:
-      - Update Facebook FetchRSS Feed
-      - Update Twitter Juicer Feed
+      - Update Facebook Feed
+      - Update Twitter Feed
     types:
       - completed
   workflow_dispatch:
