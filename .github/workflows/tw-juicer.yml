@@ -33,7 +33,7 @@ jobs:
         run: mkdir -p Juicer
 
       - name: Generate and validate Twitter RSS feed
-        run: python dt-tw-juicer.py
+        run: python dt-twitter.py
 
       - name: Verify generated feed
         run: |

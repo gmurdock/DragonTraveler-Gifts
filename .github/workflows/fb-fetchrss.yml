@@ -33,7 +33,7 @@ jobs:
         run: mkdir -p FetchRSS
 
       - name: Generate and validate Facebook RSS feed
-        run: python dt-fb-fetchrss.py
+        run: python dt-facebook.py
 
       - name: Verify generated feed
         run: |
