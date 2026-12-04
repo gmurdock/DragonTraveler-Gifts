@@ -1,11 +1,12 @@
-
-name: Update Dragon Traveler RSS Feed
+name: Publish Dragon Traveler RSS Feeds
 
 on:
-  schedule:
-    - cron: '15 0 * * *'   # Refresh check
-    - cron: '15 2 * * *'   # Publication check
-    - cron: '15 12 * * *'  # Daily catch-up
+  workflow_run:
+    workflows:
+      - Update Facebook FetchRSS Feed
+      - Update Twitter Juicer Feed
+    types:
+      - completed
   workflow_dispatch:
 
 concurrency:
@@ -18,28 +19,7 @@ permissions:
   id-token: write
 
 jobs:
-  update-feed:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v5
-
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.x'
-
-      - name: Generate and validate RSS feed
-        run: python dt-rss.py
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: docs/
-
   deploy:
-    needs: update-feed
     runs-on: ubuntu-latest
 
     environment:
@@ -47,6 +27,26 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Prepare GitHub Pages site
+        run: |
+          mkdir -p _site/FetchRSS _site/Juicer
+
+          test -s FetchRSS/dt-facebook.xml
+          test -s Juicer/dt-twitter.xml
+
+          cp FetchRSS/dt-facebook.xml _site/FetchRSS/dt-facebook.xml
+          cp Juicer/dt-twitter.xml _site/Juicer/dt-twitter.xml
+
+          touch _site/.nojekyll
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site/
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
