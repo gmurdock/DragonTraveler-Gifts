@@ -26,15 +26,12 @@ The project follows a simple automated pipeline:
 DragonTraveler-Gifts/
 ├── .github/
 │   └── workflows/
-│       ├── fb-fetchrss.yml
-│       ├── tw-juicer.yml
 │       └── update-feed.yml
-├── FetchRSS/
-│   └── dt-facebook.xml
-├── Juicer/
+├── docs/
+│   ├── dt-facebook.xml
 │   └── dt-twitter.xml
-├── dt-fb-fetchrss.py
-├── dt-tw-juicer.py
+├── dt-fb-fetch.py
+├── dt-x-juicer.py
 └── README.md
 ```
 
@@ -58,8 +55,8 @@ The feed includes:
 The generator uses Python's standard library and requires no additional package installations.
 
 ```bash
-python dt-fb-fetchrss.py
-python dt-tw-juicer.py
+python dt-fb-fetch.py
+python dt-x-juicer.py
 ```
 
 Validation is performed before the generated feed is published, helping prevent incomplete or malformed data from replacing the last known good version.
