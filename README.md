@@ -33,34 +33,34 @@ DragonTraveler-Gifts/
 │   └── dt-facebook.xml
 ├── Juicer/
 │   └── dt-twitter.xml
-├── dt-fb-fetchrss.py
-├── dt-tw-juicer.py
+├── dt-facebook.py
+├── dt-twitter.py
 └── README.md
 ```
 
 ## Feed
 
-The published RSS feeds will be available at:
+## Published RSS Feeds
 
-`https://gmurdock.github.io/DragonTraveler-Gifts/dt-facebook.xml`
+The generated RSS feeds are hosted on GitHub Pages and are available at the following URLs:
 
-`https://gmurdock.github.io/DragonTraveler-Gifts/dt-twitter.xml`
+- **Facebook (FetchRSS):** [View RSS Feed](https://gmurdock.github.io/DragonTraveler-Gifts/FetchRSS/dt-facebook.xml)
+- **Twitter/X (Juicer):** [View RSS Feed](https://gmurdock.github.io/DragonTraveler-Gifts/Juicer/dt-twitter.xml)
 
-The feed includes:
-
+Each feed includes:
 - Gift code
 - Original publication text
-- Link to the original post
+- Link to original post
 - Original publication date
 - Stable, unique entry identifier
 
 ## Running Locally
 
-The generator uses Python's standard library and requires no additional package installations.
+The generators use Python's standard library and requires no additional package installations.
 
 ```bash
-python dt-fb-fetchrss.py
-python dt-tw-juicer.py
+python dt-facebook.py
+python dt-twitter.py
 ```
 
 Validation is performed before the generated feed is published, helping prevent incomplete or malformed data from replacing the last known good version.
