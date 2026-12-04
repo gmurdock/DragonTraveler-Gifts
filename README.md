@@ -1,4 +1,4 @@
-# Dragon Traveler
+# Dragon Traveler - RSS
 
 ## Gift Code Feed
 
@@ -6,7 +6,7 @@ An automated RSS feed of Dragon Traveler gift codes, generated from publicly ava
 
 ## Overview
 
-This project collects gift-code announcements from a public Dragon Traveler social feed, extracts the relevant information, and publishes it as a standard RSS 2.0 feed.
+This project collects gift-code announcements from public Dragon Traveler social feeds, extracts the relevant information, and publishes it as a standard RSS 2.0 feed.
 
 The generated feed is intended for consumption by Discord bots and other RSS-compatible applications, making it easier to keep track of newly published gift codes.
 
@@ -28,16 +28,19 @@ DragonTraveler-Gifts/
 │   └── workflows/
 │       └── update-feed.yml
 ├── docs/
-│   └── feed.xml
-├── dt-rss.py
+│   ├── dt-facebook.xml
+│   └── dt-twitter.xml
+├── dt-fb-fetch.py
+├── dt-x-juicer.py
 └── README.md
 ```
 
 ## Feed
 
-The published RSS feed will be available at:
+The published RSS feeds will be available at:
 
-`https://gmurdock.github.io/DragonTraveler-Gifts/feed.xml`
+`https://gmurdock.github.io/DragonTraveler-Gifts/dt-facebook.xml`
+`https://gmurdock.github.io/DragonTraveler-Gifts/dt-twitter.xml`
 
 The feed includes:
 
@@ -52,19 +55,20 @@ The feed includes:
 The generator uses Python's standard library and requires no additional package installations.
 
 ```bash
-python dt-rss.py
+python dt-fb-fetch.py
+python dt-x-juicer.py
 ```
 
 Validation is performed before the generated feed is published, helping prevent incomplete or malformed data from replacing the last known good version.
 
 ## Data Source
 
-Gift-code announcements are sourced from publicly accessible Dragon Traveler community posts.
+Gift-code announcements are sourced from publicly accessible Dragon Traveler community posts, retrieved through independent feed providers.
 
-The source feed is provided by Juicer. Original post links and publication timestamps are retained wherever available.
+The source feeds are provided by [FetchRSS](https://www.fetchrss.com/) and [Juicer](https://www.juicer.io/). Original post links and publication timestamps are retained wherever available.
 
 ## Disclaimer
 
-This is an independent, community-maintained project and is not affiliated with, endorsed by, or operated by Game-Tree, developers or publishers.
+This is an independent, community-maintained project and is not affiliated with, endorsed by, or operated by Game-Tree, its developers or publishers.
 
 All game-related names, content, and trademarks remain the property of their respective owners.
