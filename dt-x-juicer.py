@@ -10,6 +10,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
+
 EMBED_URL = (
 	"https://www.juicer.io/embed/"
 	"dragon_traveler/embed-code.js"
@@ -32,6 +36,10 @@ X_STATUS_PATTERN = re.compile(
 	re.IGNORECASE,
 )
 
+
+# ---------------------------------------------------------------------------
+# Juicer.io HTML-to-text conversion
+# ---------------------------------------------------------------------------
 
 class FeedParser(HTMLParser):
 	"""Extract feed metadata and post data from Juicer's feed HTML."""
@@ -92,6 +100,10 @@ class FeedParser(HTMLParser):
 			self.current_post = None
 
 
+# ---------------------------------------------------------------------------
+# Juicer.io retrieval and parsing
+# ---------------------------------------------------------------------------
+
 def fetch_url(url):
 	"""Fetch a URL and return its UTF-8 response body."""
 	request = urllib.request.Request(
@@ -125,6 +137,10 @@ def parse_feed(feed_html):
 
 	return parser.feed_metadata, parser.posts
 
+
+# ---------------------------------------------------------------------------
+# Source normalisation
+# ---------------------------------------------------------------------------
 
 def extract_gift_code(message):
 	"""Return the first gift code found in a post message, if present."""
@@ -212,6 +228,10 @@ def normalise_feed(source_posts):
 
 	return normalised
 
+
+# ---------------------------------------------------------------------------
+# Source validation
+# ---------------------------------------------------------------------------
 
 def validate_feed(posts, expected_count=None):
 	"""Validate normalised records and return (errors, warnings, stats)."""
@@ -361,6 +381,10 @@ def validate_feed(posts, expected_count=None):
 	return errors, warnings, stats
 
 
+# ---------------------------------------------------------------------------
+# RSS generation
+# ---------------------------------------------------------------------------
+
 def build_rss_xml(posts):
 	"""
 	Build an RSS 2.0 XML document from normalised post records.
@@ -432,6 +456,10 @@ def build_rss_xml(posts):
 		xml_declaration=True
 	)
 
+
+# ---------------------------------------------------------------------------
+# Generated RSS validation
+# ---------------------------------------------------------------------------
 
 def validate_rss_xml(rss_xml, expected_posts):
 	"""
@@ -784,6 +812,10 @@ def validate_rss_xml(rss_xml, expected_posts):
 	return {"checks": checks}
 
 
+# ---------------------------------------------------------------------------
+# Output and reporting
+# ---------------------------------------------------------------------------
+
 def write_rss_xml(rss_xml, output_path):
 	"""
 	Safely write the validated RSS XML to disk.
@@ -870,6 +902,10 @@ def print_xml_validation(report):
 	return result
 
 
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
 def main():
 	embed_script = fetch_url(EMBED_URL)
 	feed_url = discover_feed_url(embed_script)
@@ -912,8 +948,11 @@ def main():
 		print("\nPublication permitted, review warnings.")
 
 	# Write the validated RSS feed to disk.
-	output_path = Path(__file__).resolve().parent / "docs" / "feed.xml"
-
+	output_path = (
+		Path(__file__).resolve().parent
+		/ "docs"
+		/ "dt-twitter.xml"
+	)
 	write_rss_xml(rss_xml, output_path)
 
 	print("\nRSS OUTPUT")
