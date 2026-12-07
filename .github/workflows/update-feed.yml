@@ -4,7 +4,6 @@ on:
   workflow_run:
     workflows:
       - Update Facebook Feed
-      - Update Twitter Feed
     types:
       - completed
   workflow_dispatch:
@@ -32,13 +31,11 @@ jobs:
 
       - name: Prepare GitHub Pages site
         run: |
-          mkdir -p _site/FetchRSS _site/Juicer
+          mkdir -p _site/FetchRSS
 
           test -s FetchRSS/dt-facebook.xml
-          test -s Juicer/dt-twitter.xml
 
           cp FetchRSS/dt-facebook.xml _site/FetchRSS/dt-facebook.xml
-          cp Juicer/dt-twitter.xml _site/Juicer/dt-twitter.xml
 
           touch _site/.nojekyll
 
