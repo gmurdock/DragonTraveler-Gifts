@@ -1,6 +1,6 @@
-# Dragon Traveler - RSS
+# Dragon Traveler - Gifts
 
-## Gift Code Feed
+## RSS Gift Code Feed
 
 An automated RSS feed of Dragon Traveler gift codes, generated from publicly available community posts.
 
@@ -27,14 +27,15 @@ DragonTraveler-Gifts/
 ├── .github/
 │   └── workflows/
 │       ├── fb-fetchrss.yml
-│       ├── tw-juicer.yml
 │       └── update-feed.yml
+├── Archive/
+│   └── Juicer/
+│       ├── tw-juicer.yml
+│       ├── dt-twitter.py
+│       └── dt-twitter.xml
 ├── FetchRSS/
 │   └── dt-facebook.xml
-├── Juicer/
-│   └── dt-twitter.xml
 ├── dt-facebook.py
-├── dt-twitter.py
 └── README.md
 ```
 
@@ -42,12 +43,11 @@ DragonTraveler-Gifts/
 
 ## Published RSS Feeds
 
-The generated RSS feeds are hosted on GitHub Pages and are available at the following URLs:
+The generated RSS feed is hosted on GitHub Pages and is available at the following URL:
 
 - **Facebook (FetchRSS):** [View RSS Feed](https://gmurdock.github.io/DragonTraveler-Gifts/FetchRSS/dt-facebook.xml)
-- **Twitter/X (Juicer):** [View RSS Feed](https://gmurdock.github.io/DragonTraveler-Gifts/Juicer/dt-twitter.xml)
 
-Each feed includes:
+Feed includes:
 - Gift code
 - Original publication text
 - Link to original post
@@ -60,7 +60,6 @@ The generators use Python's standard library and requires no additional package 
 
 ```bash
 python dt-facebook.py
-python dt-twitter.py
 ```
 
 Validation is performed before the generated feed is published, helping prevent incomplete or malformed data from replacing the last known good version.
@@ -69,7 +68,7 @@ Validation is performed before the generated feed is published, helping prevent 
 
 Gift-code announcements are sourced from publicly accessible Dragon Traveler community posts, retrieved through independent feed providers.
 
-The source feeds are provided by [FetchRSS](https://www.fetchrss.com/) and [Juicer](https://www.juicer.io/). Original post links and publication timestamps are retained wherever available.
+The source feed is provided by [FetchRSS](https://www.fetchrss.com/). Original post links and publication timestamps are retained wherever available.
 
 ## Disclaimer
 
