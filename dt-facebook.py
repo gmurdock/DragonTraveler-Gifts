@@ -754,7 +754,7 @@ def main():
 	# Write the validated RSS feed to disk.
 	output_path = (
 		Path(__file__).resolve().parent
-		/ "docs"
+		/ "FetchRSS"
 		/ "dt-facebook.xml"
 	)
 	write_rss_xml(rss_xml, output_path)
