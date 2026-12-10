@@ -28,9 +28,11 @@ DragonTraveler-Gifts/
 │   └── workflows/
 │       ├── fb-fetchrss.yml
 │       └── update-feed.yml
-├── Archive/
+├── archive/
+│   └── .github/
+│   │   └── workflows/
+│   │       └── tw-juicer.yml
 │   └── Juicer/
-│       ├── tw-juicer.yml
 │       ├── dt-twitter.py
 │       └── dt-twitter.xml
 ├── FetchRSS/
@@ -45,7 +47,7 @@ DragonTraveler-Gifts/
 
 The generated RSS feed is hosted on GitHub Pages and is available at the following URL:
 
-- **Facebook (FetchRSS):** [View RSS Feed](https://gmurdock.github.io/DragonTraveler-Gifts/FetchRSS/dt-facebook.xml)
+- **Facebook (FetchRSS):**  [View RSS Feed](https://gmurdock.github.io/DragonTraveler-Gifts/FetchRSS/dt-facebook.xml)
 
 Feed includes:
 - Gift code
