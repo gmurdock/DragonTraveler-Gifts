@@ -32,9 +32,9 @@ DragonTraveler-Gifts/
 │   └── .github/
 │   │   └── workflows/
 │   │       └── tw-juicer.yml
-│   └── Juicer/
-│       ├── dt-twitter.py
-│       └── dt-twitter.xml
+│   ├── Juicer/
+│   │   └── dt-twitter.xml
+│   └── dt-twitter.py
 ├── FetchRSS/
 │   └── dt-facebook.xml
 ├── dt-facebook.py
