@@ -46,15 +46,17 @@ jobs:
 
           git add Juicer/dt-twitter.xml
 
-          if git diff --cached --quiet; then
-            echo "No feed changes to commit."
+          if git diff --cached --quiet \
+            --ignore-matching-lines='^[[:space:]]*<lastBuildDate>.*</lastBuildDate>[[:space:]]*$'; then
+            echo "No major updates in XML content. Commit skipped."
+            git reset -- Juicer/dt-twitter.xml
             exit 0
           fi
 
+          echo "New updates detected in XML content. Commit updated."
+
           git commit -m "Update Twitter Feed"
 
-          # Rebase and retry if another workflow updates the repository
-          # between our checkout and push.
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin "${GITHUB_REF_NAME}"
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then
