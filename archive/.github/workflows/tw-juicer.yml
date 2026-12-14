@@ -1,3 +1,4 @@
+
 name: Update Twitter Feed
 
 on:
@@ -17,6 +18,9 @@ permissions:
 jobs:
   update-feed:
     runs-on: ubuntu-latest
+
+    outputs:
+      feed_changed: ${{ steps.commit.outputs.feed_changed }}
 
     steps:
       - name: Check out repository
@@ -40,6 +44,7 @@ jobs:
           test -s Juicer/dt-twitter.xml
 
       - name: Commit updated feed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -49,6 +54,7 @@ jobs:
           if git diff --cached --quiet \
             --ignore-matching-lines='^[[:space:]]*<lastBuildDate>.*</lastBuildDate>[[:space:]]*$'; then
             echo "No major updates in XML content. Commit skipped."
+            echo "feed_changed=false" >> "$GITHUB_OUTPUT"
             git reset -- Juicer/dt-twitter.xml
             exit 0
           fi
@@ -60,6 +66,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin "${GITHUB_REF_NAME}"
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "feed_changed=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "Push attempt ${attempt} failed; retrying..."
@@ -68,3 +75,12 @@ jobs:
 
           echo "Unable to push feed update after 5 attempts."
           exit 1
+
+  deploy:
+    needs: update-feed
+    if: needs.update-feed.outputs.feed_changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/update-feed.yml
